@@ -466,6 +466,51 @@ footer {
   font-size: 0.85rem;
 }
 
+
+/* CV page */
+.cv {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 24px;
+}
+
+.cv-head {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.cv-head h1 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  margin-bottom: 8px;
+}
+
+.cv-role {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cv-contact {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cv-actions .btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.cv-actions .btn-primary {
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+}
+
+.cv section {
+  padding-top: 40px;
+}
+
 @media (max-width: 640px) {
   html {
     scroll-padding-top: 16px;
@@ -514,6 +559,32 @@ footer {
   .hero::before,
   .hero::after,
   .cta {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  :root[data-theme="dark"] {
+    --text: #111;
+    --muted: #4d4553;
+    --card: #fff;
+    --border: #ddd;
+    --accent: #5b4bd5;
+    --chip: #f0eefb;
+  }
+
+  .cv {
+    padding: 0;
+  }
+
+  .cv section {
+    padding-top: 16px;
+  }
+
+  footer {
     display: none;
   }
 

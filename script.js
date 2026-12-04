@@ -1,4 +1,11 @@
 (function () {
+  var printButton = document.getElementById("print-cv");
+  if (printButton) {
+    printButton.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
   var root = document.documentElement;
   var button = document.getElementById("theme-toggle");
   if (!button) return;
