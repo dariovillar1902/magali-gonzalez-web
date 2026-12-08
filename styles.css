@@ -2,7 +2,8 @@
    --g1/--g2/--g3 son los tonos puros (decoración y texto grande).
    --coral, --accent y --sage son variantes con contraste AA para texto;
    --fill-* son los rellenos de bloques de color con texto blanco encima.
-   --ink es la banda oscura del encabezado, la portada, los títulos y el pie. */
+   --ink es la banda oscura del encabezado, la portada, los títulos y el pie.
+   Todos los colores son lisos: sin degradados. */
 :root {
   --bg: #e8e8e8;
   --text: #210124;
@@ -30,7 +31,7 @@
   --tag-border: #b9c4ae;
   --shadow: 0 10px 30px rgba(33, 1, 36, 0.08);
   --radius: 16px;
-  --palette-bar: linear-gradient(90deg, var(--g1), var(--g2) 55%, var(--g3));
+  --fill-ink: #210124;
   color-scheme: light;
 }
 
@@ -49,6 +50,7 @@
   --tag: #2f3a28;
   --tag-border: #56644a;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --fill-ink: #4a2350;
   color-scheme: dark;
 }
 
@@ -117,7 +119,7 @@ button:focus-visible {
   content: "";
   display: block;
   height: 4px;
-  background: var(--palette-bar);
+  background: var(--g1);
 }
 
 .header-inner {
@@ -134,10 +136,7 @@ button:focus-visible {
   font-weight: 800;
   letter-spacing: -0.01em;
   text-decoration: none;
-  background: linear-gradient(90deg, var(--ink-coral), var(--ink-peri));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink-coral);
 }
 
 .nav {
@@ -209,47 +208,6 @@ button:focus-visible {
   padding: 56px 20px 52px;
 }
 
-.hero::before,
-.hero::after,
-.page-hero::before,
-.page-hero::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
-}
-
-.hero::before,
-.page-hero::before {
-  background: var(--g1);
-  width: 420px;
-  height: 420px;
-  top: -170px;
-  left: -110px;
-}
-
-.hero::after,
-.page-hero::after {
-  background: var(--g2);
-  width: 460px;
-  height: 460px;
-  bottom: -230px;
-  right: -120px;
-}
-
-.page-hero::before {
-  width: 320px;
-  height: 320px;
-}
-
-.page-hero::after {
-  width: 340px;
-  height: 340px;
-  bottom: -200px;
-}
-
 .hero > *,
 .page-hero > * {
   position: relative;
@@ -264,8 +222,8 @@ button:focus-visible {
   display: block;
   object-fit: cover;
   padding: 5px;
-  background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
-  box-shadow: 0 12px 40px rgba(219, 80, 74, 0.35);
+  background: var(--g1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
@@ -274,18 +232,13 @@ h1 {
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  background: linear-gradient(90deg, var(--g1), var(--g2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--coral);
 }
 
 :root[data-theme="dark"] h1,
 .hero h1,
 .page-hero h1 {
-  background: linear-gradient(90deg, var(--ink-coral), var(--ink-peri));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--ink-coral);
 }
 
 .page-hero h1 {
@@ -316,7 +269,7 @@ h1 {
   border-radius: 12px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(90deg, var(--fill-coral), var(--fill-peri));
+  background: var(--fill-peri);
 }
 
 .tagline {
@@ -350,7 +303,7 @@ h1 {
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, var(--fill-coral), var(--fill-peri));
+  background: var(--fill-coral);
   color: #fff;
 }
 
@@ -397,7 +350,7 @@ h2::after {
   height: 5px;
   margin-top: 10px;
   border-radius: 5px;
-  background: var(--palette-bar);
+  background: var(--g1);
 }
 
 h3 {
@@ -482,7 +435,7 @@ h3 {
 
 .stats li:nth-child(4n + 4),
 .explore-card:nth-child(4n + 4) {
-  background: linear-gradient(135deg, var(--fill-coral), var(--fill-peri));
+  background: var(--fill-ink);
 }
 
 .stat-num {
@@ -537,8 +490,7 @@ h3 {
 /* Experience */
 .job {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-top: 6px solid var(--g1);
+  border: 2px solid var(--g1);
   border-radius: var(--radius);
   padding: 24px;
   margin-bottom: 20px;
@@ -546,11 +498,11 @@ h3 {
 }
 
 .job:nth-of-type(3n + 2) {
-  border-top-color: var(--g2);
+  border-color: var(--g2);
 }
 
 .job:nth-of-type(3n + 3) {
-  border-top-color: var(--g3);
+  border-color: var(--g3);
 }
 
 .job-head {
@@ -607,19 +559,18 @@ h3 {
 
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 6px solid var(--g1);
+  border: 2px solid var(--g1);
   border-radius: var(--radius);
   padding: 20px 22px;
   box-shadow: var(--shadow);
 }
 
 .card:nth-child(3n + 2) {
-  border-left-color: var(--g2);
+  border-color: var(--g2);
 }
 
 .card:nth-child(3n + 3) {
-  border-left-color: var(--g3);
+  border-color: var(--g3);
 }
 
 .card h3 {
@@ -682,8 +633,7 @@ h3 {
   flex-direction: column;
   gap: 4px;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 6px solid var(--g1);
+  border: 2px solid var(--g1);
   border-radius: var(--radius);
   padding: 20px 22px;
   box-shadow: var(--shadow);
@@ -692,23 +642,23 @@ h3 {
 }
 
 .contact-card:nth-child(4n + 2) {
-  border-left-color: var(--g2);
+  border-color: var(--g2);
 }
 
 .contact-card:nth-child(4n + 3) {
-  border-left-color: var(--g3);
+  border-color: var(--g3);
 }
 
 .contact-card:nth-child(4n + 4) {
-  border-left-color: var(--ink);
+  border-color: var(--fill-ink);
 }
 
 :root[data-theme="dark"] .contact-card:nth-child(4n + 4) {
-  border-left-color: var(--ink-text);
+  border-color: var(--ink-text);
 }
 
 a.contact-card:hover {
-  border-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(33, 1, 36, 0.2);
 }
 
 .contact-label {
@@ -741,7 +691,7 @@ footer::before {
   display: block;
   height: 4px;
   margin: -24px -20px 20px;
-  background: var(--palette-bar);
+  background: var(--g1);
 }
 
 /* CV page */
@@ -781,7 +731,7 @@ footer::before {
 }
 
 .cv-actions .btn-primary {
-  background: linear-gradient(90deg, var(--fill-coral), var(--fill-peri));
+  background: var(--fill-coral);
 }
 
 .cv section {
@@ -841,8 +791,6 @@ footer::before {
 
 @media print {
   .site-header,
-  .hero::before,
-  .hero::after,
   .cta {
     display: none;
   }
@@ -864,9 +812,7 @@ footer::before {
   }
 
   :root[data-theme="dark"] h1 {
-    background: linear-gradient(90deg, var(--g1), var(--g2));
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: #b93d37;
   }
 
   .cv {
