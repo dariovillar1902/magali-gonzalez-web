@@ -36,8 +36,8 @@ TEXT = {
         src=ROOT / "index.html", page=ROOT / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_ES.pdf",
         home="/", other="/en/cv/", other_label="English", other_lang="en", back="Volver al sitio",
         title="CV | Magalí González Giacinto", skip="Ir al contenido", lang_tag="es-AR",
-        desc="Currículum de Magalí González Giacinto, analista de finanzas y datos. Descargalo en PDF.",
-        role="Licenciada en Administración | Análisis Financiero · Reporting · Automatización de Procesos",
+        desc="Currículum de Magalí González Giacinto: análisis de datos, reporting y automatización de procesos. Descargalo en PDF.",
+        role="Licenciada en Administración | Análisis de Datos · Reporting · Automatización · Transformación Digital",
         sections=("Perfil profesional", "Experiencia laboral", "Educación", "Habilidades", "Certificaciones e idiomas"),
         ids=("perfil", "experiencia", "educacion", "habilidades", "certificaciones"),
         dl="Descargar CV en PDF", pr="Imprimir", dark="Modo oscuro", light="Modo claro",
@@ -47,8 +47,8 @@ TEXT = {
         src=ROOT / "en" / "index.html", page=ROOT / "en" / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_EN.pdf",
         home="/en/", other="/cv/", other_label="Español", other_lang="es", back="Back to site",
         title="CV | Magalí González Giacinto", skip="Skip to content", lang_tag="en-US",
-        desc="Résumé of Magalí González Giacinto, finance and data analyst. Download it as a PDF.",
-        role="Business Administration Graduate | Financial Analysis · Reporting · Process Automation",
+        desc="Résumé of Magalí González Giacinto: data analysis, reporting and process automation. Download it as a PDF.",
+        role="Business Administration Graduate | Data Analysis · Reporting · Automation · Digital Transformation",
         sections=("Professional profile", "Work experience", "Education", "Skills", "Certifications and languages"),
         ids=("profile", "experience", "education", "skills", "certifications"),
         dl="Download CV (PDF)", pr="Print", dark="Dark mode", light="Light mode",
@@ -67,6 +67,11 @@ def numeric_dates(text, lang):
     return re.sub(r"\b([A-Za-zñé]+) (\d{4})\b", lambda m: repl(m) if m.group(1).lower() in months else m.group(0), text)
 
 
+def sentences(text):
+    """Divide el párrafo de un puesto en oraciones: cada una es una viñeta del CV."""
+    return [part.strip() for part in re.split(r"(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ“])", text.strip()) if part.strip()]
+
+
 def parse(lang):
     html = TEXT[lang]["src"].read_text(encoding="utf-8")
     about = re.search(r'<p class="about">(.*?)</p>', html, re.S).group(1)
@@ -78,13 +83,13 @@ def parse(lang):
             "place": re.search(r'<span class="place">(.*?)</span>', art).group(1),
             "blocks": [],
         }
-        for kind, body in re.findall(r'(<div class="position">|<ul>)(.*?)(?:</div>|</ul>)', art, re.S):
+        for kind, body in re.findall(r'(<div class="position">|<p class="job-desc">)(.*?)(?:</div>|</p>)', art, re.S):
             if kind.startswith("<div"):
                 role = re.search(r"<strong>(.*?)</strong>", body).group(1)
                 dates = numeric_dates(re.search(r'<span class="dates">(.*?)</span>', body).group(1), lang)
                 job["blocks"].append(("role", role, dates))
             else:
-                job["blocks"].append(("bullets", re.findall(r"<li>(.*?)</li>", body, re.S)))
+                job["blocks"].append(("bullets", sentences(body)))
         jobs.append(job)
 
     edu_block = html[html.index('<div class="grid">'):html.index("</section>", html.index('<div class="grid">'))]
@@ -145,7 +150,7 @@ def render_page(lang, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t["title"]}</title>
   <meta name="description" content="{t["desc"]}">
-  <meta name="theme-color" content="#5b4bd5">
+  <meta name="theme-color" content="#7d80da">
   <link rel="alternate" hreflang="{other}" href="{t["other"]}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,14 +236,17 @@ def render_page(lang, data):
 
 
 # ── PDF ────────────────────────────────────────────────────────────────────
-INK = HexColor("#1f1a33")
-MUTED = HexColor("#4d4553")
-ACCENT = HexColor("#4a3fb0")   # violeta sobrio, versión oscura del acento del sitio
-ACCENT_SOFT = HexColor("#c9c4ee")
+ACCENT_HEX = "#4f53b8"         # lila de la paleta (#7d80da) oscurecido para imprimir
+INK = HexColor("#210124")
+MUTED = HexColor("#5c4a5f")
+ACCENT = HexColor(ACCENT_HEX)
+ACCENT_SOFT = HexColor("#cfd0f2")
 
 
 def pdf_markup(text):
-    """El contenido ya viene escapado (&amp;); solo traducimos <strong> a <b>."""
+    """El contenido ya viene escapado (&amp;); traducimos <strong> a <b> y quitamos
+    los enlaces del sitio (rutas relativas que no sirven en el PDF)."""
+    text = re.sub(r"</?a\b[^>]*>", "", text)
     return text.replace("<strong>", "<b>").replace("</strong>", "</b>")
 
 
@@ -258,7 +266,7 @@ def build_pdf(lang, data):
     }
 
     def link(url, label):
-        return f'<a href="{url}" color="#4a3fb0">{label}</a>'
+        return f'<a href="{url}" color="{ACCENT_HEX}">{label}</a>'
 
     contact = " | ".join([
         "Buenos Aires, Argentina",
@@ -288,7 +296,7 @@ def build_pdf(lang, data):
         first = True
         for block in job["blocks"]:
             if block[0] == "role":
-                role_line = Paragraph(f'<font color="#4a3fb0"><b>{block[1]}</b></font> | {block[2]}', styles["role_line"])
+                role_line = Paragraph(f'<font color="{ACCENT_HEX}"><b>{block[1]}</b></font> | {block[2]}', styles["role_line"])
                 if first:
                     story.append(KeepTogether([Paragraph(f'{job["company"]} | <font name="Helvetica" size="8.3">{job["place"]}</font>', styles["company"]), role_line]))
                     first = False
@@ -308,12 +316,12 @@ def build_pdf(lang, data):
         text = ", ".join(group["items"])
         if group["note"]:
             text += f" — {group['note']}"
-        story.append(Paragraph(f'<font color="#4a3fb0"><b>{group["label"]}:</b></font> {text}', styles["line"]))
+        story.append(Paragraph(f'<font color="{ACCENT_HEX}"><b>{group["label"]}:</b></font> {text}', styles["line"]))
 
     story += section(t["sections"][4])
     for title, paras in data["extras"]:
         body = " | ".join(pdf_markup(p) for p in paras)
-        story.append(Paragraph(f'<font color="#4a3fb0"><b>{title}:</b></font> {body}', styles["line"]))
+        story.append(Paragraph(f'<font color="{ACCENT_HEX}"><b>{title}:</b></font> {body}', styles["line"]))
 
     out = ROOT / t["pdf"]
 
@@ -324,8 +332,8 @@ def build_pdf(lang, data):
     doc = SimpleDocTemplate(
         str(out), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=9 * mm, bottomMargin=9 * mm,
         title=f"{FULL_NAME} - CV", author=FULL_NAME, subject=t["subject"],
-        keywords="Finance, Financial Analysis, Reporting, Power BI, SQL, Excel VBA, SAP" if lang == "en"
-        else "Finanzas, Análisis financiero, Reporting, Power BI, SQL, Excel VBA, SAP",
+        keywords="Data Analysis, Reporting, Process Automation, Digital Transformation, Power BI, SQL, Excel VBA, SAP" if lang == "en"
+        else "Análisis de datos, Reporting, Automatización de procesos, Transformación digital, Power BI, SQL, Excel VBA, SAP",
         creator="tools/build_cv.py",
     )
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
