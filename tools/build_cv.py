@@ -33,8 +33,12 @@ MONTHS = {
 
 TEXT = {
     "es": dict(
-        src=ROOT / "index.html", page=ROOT / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_ES.pdf",
-        home="/", other="/en/cv/", other_label="English", other_lang="en", back="Volver al sitio",
+        src=[ROOT / "index.html", ROOT / "experiencia" / "index.html", ROOT / "educacion" / "index.html",
+             ROOT / "habilidades" / "index.html"],
+        page=ROOT / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_ES.pdf",
+        home="/", other="/en/cv/", other_label="English", other_lang="en", nav_label="Secciones",
+        nav=(("/", "Sobre mí"), ("/experiencia/", "Experiencia"), ("/educacion/", "Educación"),
+             ("/habilidades/", "Habilidades"), ("/contacto/", "Contacto")),
         title="CV | Magalí González Giacinto", skip="Ir al contenido", lang_tag="es-AR",
         desc="Currículum de Magalí González Giacinto: análisis de datos, reporting y automatización de procesos. Descargalo en PDF.",
         role="Licenciada en Administración | Análisis de Datos · Reporting · Automatización · Transformación Digital",
@@ -44,8 +48,12 @@ TEXT = {
         subject="Currículum vitae",
     ),
     "en": dict(
-        src=ROOT / "en" / "index.html", page=ROOT / "en" / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_EN.pdf",
-        home="/en/", other="/cv/", other_label="Español", other_lang="es", back="Back to site",
+        src=[ROOT / "en" / "index.html", ROOT / "en" / "experience" / "index.html",
+             ROOT / "en" / "education" / "index.html", ROOT / "en" / "skills" / "index.html"],
+        page=ROOT / "en" / "cv" / "index.html", pdf="Magali_Gonzalez_Giacinto_CV_EN.pdf",
+        home="/en/", other="/cv/", other_label="Español", other_lang="es", nav_label="Sections",
+        nav=(("/en/", "About me"), ("/en/experience/", "Experience"), ("/en/education/", "Education"),
+             ("/en/skills/", "Skills"), ("/en/contact/", "Contact")),
         title="CV | Magalí González Giacinto", skip="Skip to content", lang_tag="en-US",
         desc="Résumé of Magalí González Giacinto: data analysis, reporting and process automation. Download it as a PDF.",
         role="Business Administration Graduate | Data Analysis · Reporting · Automation · Digital Transformation",
@@ -73,7 +81,9 @@ def sentences(text):
 
 
 def parse(lang):
-    html = TEXT[lang]["src"].read_text(encoding="utf-8")
+    # El contenido vive en varias páginas (inicio, experiencia, educación, habilidades);
+    # se leen en ese orden como un solo documento.
+    html = "\n".join(path.read_text(encoding="utf-8") for path in TEXT[lang]["src"])
     about = re.search(r'<p class="about">(.*?)</p>', html, re.S).group(1)
 
     jobs = []
@@ -143,6 +153,7 @@ def render_page(lang, data):
         for title, paras in data["extras"])
 
     other = t["other_lang"]
+    nav_links = "\n".join(f'        <a href="{href}">{label}</a>' for href, label in t["nav"])
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -150,7 +161,7 @@ def render_page(lang, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t["title"]}</title>
   <meta name="description" content="{t["desc"]}">
-  <meta name="theme-color" content="#7d80da">
+  <meta name="theme-color" content="#210124">
   <link rel="alternate" hreflang="{other}" href="{t["other"]}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,8 +185,9 @@ def render_page(lang, data):
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="{t["home"]}">Magalí González</a>
-      <nav class="nav" aria-label="CV">
-        <a href="{t["home"]}">{t["back"]}</a>
+      <nav class="nav" aria-label="{t["nav_label"]}">
+{nav_links}
+        <a href="{t["home"]}cv/" aria-current="page">CV</a>
       </nav>
       <div class="tools">
         <a class="tool" href="{t["other"]}" hreflang="{other}" lang="{other}">{t["other_label"]}</a>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Educación | Magalí González Giacinto</title>
+  <meta name="description" content="Formación de Magalí González Giacinto: Licenciatura en Administración (UBA), Licenciatura en Sistemas de Información y Data Analytics.">
+  <meta name="theme-color" content="#210124">
+  <link rel="alternate" hreflang="es" href="/educacion/">
+  <link rel="alternate" hreflang="en" href="/en/education/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Magalí González</a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="/">Sobre mí</a>
+        <a href="/experiencia/">Experiencia</a>
+        <a href="/educacion/" aria-current="page">Educación</a>
+        <a href="/habilidades/">Habilidades</a>
+        <a href="/contacto/">Contacto</a>
+        <a href="/cv/">CV</a>
+      </nav>
+      <div class="tools">
+        <a class="tool" href="/en/education/" hreflang="en" lang="en">English</a>
+        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" data-label-dark="Modo oscuro" data-label-light="Modo claro">Modo oscuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">Magalí González Giacinto</p>
+    <h1>Educación</h1>
+    <p class="page-intro">Formación en la Universidad de Buenos Aires y en Coderhouse, entre la administración, los sistemas y los datos.</p>
+  </div>
+
+  <main id="contenido" class="subpage">
+    <section id="educacion">
+      <div class="grid">
+        <div class="card">
+          <h3>Licenciatura en Sistemas de Información de las Organizaciones</h3>
+          <p>Universidad de Buenos Aires (UBA) · En curso (62% de la carrera aprobada)</p>
+        </div>
+        <div class="card">
+          <h3>Licenciatura en Administración</h3>
+          <p>Universidad de Buenos Aires (UBA) · 2019 – 2024 · Promedio 7,55</p>
+        </div>
+        <div class="card">
+          <h3>Carrera de Data Analytics</h3>
+          <p>Coderhouse · Finaliza en diciembre de 2026</p>
+        </div>
+        <div class="card">
+          <h3>Expositora en el VI Coloquio de Estudiantes de la Licenciatura en Administración</h3>
+          <p>FCE – Universidad de Buenos Aires (UBA) · Junio 2024</p>
+          <p class="note">Trabajo: “Gestión del talento en la Generación Z: análisis en la industria petrolera con un enfoque en la cultura empresarial”. <a href="/certificados/coloquio-administracion-uba.jpg" target="_blank" rel="noopener">Ver certificado</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Magalí Ayelén González Giacinto · Buenos Aires, Argentina</footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

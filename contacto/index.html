@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | Magalí González Giacinto</title>
+  <meta name="description" content="Contactá a Magalí González Giacinto por mail o LinkedIn.">
+  <meta name="theme-color" content="#210124">
+  <link rel="alternate" hreflang="es" href="/contacto/">
+  <link rel="alternate" hreflang="en" href="/en/contact/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Magalí González</a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="/">Sobre mí</a>
+        <a href="/experiencia/">Experiencia</a>
+        <a href="/educacion/">Educación</a>
+        <a href="/habilidades/">Habilidades</a>
+        <a href="/contacto/" aria-current="page">Contacto</a>
+        <a href="/cv/">CV</a>
+      </nav>
+      <div class="tools">
+        <a class="tool" href="/en/contact/" hreflang="en" lang="en">English</a>
+        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" data-label-dark="Modo oscuro" data-label-light="Modo claro">Modo oscuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">Magalí González Giacinto</p>
+    <h1>Contacto</h1>
+    <p class="page-intro">¿Querés conversar sobre una oportunidad? Escribime por mail o encontrame en LinkedIn.</p>
+  </div>
+
+  <main id="contenido" class="subpage">
+    <section id="contacto" class="contact-grid">
+      <a class="contact-card" href="mailto:magaliggiacinto@gmail.com">
+        <span class="contact-label">Mail</span>
+        <span class="contact-value">magaliggiacinto@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/magaligonzalezg" target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">linkedin.com/in/magaligonzalezg</span>
+      </a>
+      <a class="contact-card" href="/cv/">
+        <span class="contact-label">CV</span>
+        <span class="contact-value">Ver y descargar</span>
+      </a>
+      <div class="contact-card">
+        <span class="contact-label">Ubicación</span>
+        <span class="contact-value">Buenos Aires, Argentina</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Magalí Ayelén González Giacinto · Buenos Aires, Argentina</footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

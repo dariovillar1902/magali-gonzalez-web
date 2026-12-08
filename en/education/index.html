@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education | Magalí González Giacinto</title>
+  <meta name="description" content="Education of Magalí González Giacinto: Business Administration (UBA), Information Systems and Data Analytics.">
+  <meta name="theme-color" content="#210124">
+  <link rel="alternate" hreflang="es" href="/educacion/">
+  <link rel="alternate" hreflang="en" href="/en/education/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/en/">Magalí González</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/en/">About me</a>
+        <a href="/en/experience/">Experience</a>
+        <a href="/en/education/" aria-current="page">Education</a>
+        <a href="/en/skills/">Skills</a>
+        <a href="/en/contact/">Contact</a>
+        <a href="/en/cv/">CV</a>
+      </nav>
+      <div class="tools">
+        <a class="tool" href="/educacion/" hreflang="es" lang="es">Español</a>
+        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" data-label-dark="Dark mode" data-label-light="Light mode">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">Magalí González Giacinto</p>
+    <h1>Education</h1>
+    <p class="page-intro">Studies at the University of Buenos Aires and Coderhouse, across business administration, information systems and data.</p>
+  </div>
+
+  <main id="content" class="subpage">
+    <section id="education">
+      <div class="grid">
+        <div class="card">
+          <h3>Bachelor's Degree in Information Systems for Organizations</h3>
+          <p>University of Buenos Aires (UBA) · In progress (62% of the program completed)</p>
+        </div>
+        <div class="card">
+          <h3>Bachelor's Degree in Business Administration</h3>
+          <p>University of Buenos Aires (UBA) · 2019 – 2024 · GPA 7.55/10</p>
+        </div>
+        <div class="card">
+          <h3>Data Analytics Program</h3>
+          <p>Coderhouse · Ending in December 2026</p>
+        </div>
+        <div class="card">
+          <h3>Speaker at the 6th Business Administration Student Colloquium</h3>
+          <p>School of Economics – University of Buenos Aires (UBA) · June 2024</p>
+          <p class="note">Paper: “Talent management in Generation Z: an analysis of the oil industry with a focus on corporate culture”. <a href="/certificados/coloquio-administracion-uba.jpg" target="_blank" rel="noopener">View certificate</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Magalí Ayelén González Giacinto · Buenos Aires, Argentina</footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
